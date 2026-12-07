@@ -370,6 +370,16 @@ a {
   color: var(--ink);
 }
 
+.prose-content pre.astro-code,
+.prose-content pre.astro-code span {
+  color: var(--shiki-light);
+}
+
+:root[data-theme='dark'] .prose-content pre.astro-code,
+:root[data-theme='dark'] .prose-content pre.astro-code span {
+  color: var(--shiki-dark);
+}
+
 .prose-content hr {
   margin: 1rem 0;
   border: 0;

@@ -6,6 +6,13 @@ import { portfolio } from './src/data/portfolio';
 export default defineConfig({
   site: portfolio.seo.siteUrl,
   output: 'static',
+  markdown: {
+    // Emit both palettes as CSS variables; global.css picks one per site theme.
+    shikiConfig: {
+      themes: { light: 'github-light', dark: 'github-dark' },
+      defaultColor: false,
+    },
+  },
   integrations: [
     sitemap({
       filter: (page) => !page.endsWith('/robots.txt') && !page.endsWith('/llms.txt'),
