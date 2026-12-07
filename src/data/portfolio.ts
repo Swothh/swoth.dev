@@ -81,6 +81,13 @@ export const portfolio: Portfolio = {
   },
   projects: [
     {
+      name: 'figurine',
+      description: 'little people, drawn from data 🧍',
+      stack: ['TypeScript', 'React', 'SVG', 'Bun'],
+      href: 'https://figurine.swoth.dev',
+      repository: 'Swothh/figurine',
+    },
+    {
       name: 'swoth.dev',
       description: 'a portfolio that speaks for me 🔧',
       stack: ['TypeScript', 'Astro', 'Tailwind'],
