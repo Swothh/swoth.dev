@@ -10,8 +10,8 @@ import { portfolio } from '../data/portfolio';
     <div class="flex flex-col items-start gap-[22px]">
       <div class="flex flex-wrap gap-2">
         {portfolio.links.map((link) => (
-          <a class="group rounded-full bg-[var(--surface)] px-3 py-[7px] text-xs text-[var(--muted)] transition-colors duration-200 hover:bg-[var(--surface-hover)] hover:text-[var(--ink)]" href={link.href} target="_blank" rel="noreferrer">
-            {link.label}<span class="ml-[5px] inline-block text-[0.625rem] transition-transform duration-200 group-hover:translate-x-px group-hover:-translate-y-px" aria-hidden="true">↗</span>
+          <a class="btn group" href={link.href} target="_blank" rel="noreferrer">
+            {link.label}<span class="inline-block text-[0.625rem] transition-transform duration-200 group-hover:translate-x-px group-hover:-translate-y-px" aria-hidden="true">↗</span>
           </a>
         ))}
       </div>

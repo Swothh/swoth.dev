@@ -7,3 +7,6 @@ dist/
 .cache/
 .vercel
 .env*
+
+# Brainstorm mockups
+.superpowers/

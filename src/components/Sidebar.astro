@@ -57,11 +57,11 @@ const nav = [
   <div class="flex items-center gap-2">
   <ThemeToggle />
   <details class="mobile-menu relative">
-    <summary class="flex h-[34px] w-[34px] cursor-pointer list-none flex-col items-center justify-center gap-[5px] rounded-full bg-[var(--surface)]" aria-label="Open navigation">
+    <summary class="btn btn--icon list-none !flex flex-col items-center justify-center gap-[5px]" aria-label="Open navigation">
       <span class="menu-line h-px w-3 bg-[var(--ink)] transition-transform duration-200"></span><span class="menu-line h-px w-3 bg-[var(--ink)] transition-transform duration-200"></span>
     </summary>
-    <nav class="absolute top-11 right-0 shadow-md flex w-[156px] flex-col gap-0.5 rounded-[14px] bg-[var(--surface)] p-2" aria-label="Mobile">
-      {nav.map((item) => <a class="rounded-lg px-2.5 py-2 text-[0.8125rem] hover:bg-[var(--paper)]" href={item.href}>{item.label}</a>)}
+    <nav class="panel absolute top-11 right-0 flex w-[164px] flex-col gap-0.5 rounded-[16px] p-1.5 !shadow-[var(--card-shadow)]" aria-label="Mobile">
+      {nav.map((item) => <a class="rounded-[11px] px-2.5 py-2 text-[0.8125rem] transition-colors hover:bg-[var(--lift-bg)]" href={item.href}>{item.label}</a>)}
     </nav>
   </details>
   </div>

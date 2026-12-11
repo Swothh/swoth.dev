@@ -6,7 +6,7 @@ import { getProjectHref } from '../lib/projects';
 
 <section class="pt-[116px] max-[600px]:pt-[88px]" aria-labelledby="selected-label">
   <SectionLabel><span id="selected-label">Selected work</span></SectionLabel>
-  <div class="border-t border-[var(--line)]">
+  <div class="tray">
     {portfolio.projects.map((project, index) => {
       const href = getProjectHref(project);
       const Tag = href ? 'a' : 'div';
@@ -14,8 +14,7 @@ import { getProjectHref } from '../lib/projects';
       return (
         <Tag
           class:list={[
-            'group grid min-h-[102px] grid-cols-[32px_1fr_auto_18px] items-center gap-3.5 border-b border-[var(--line)] transition-[padding] duration-200 max-[600px]:min-h-[104px] max-[600px]:grid-cols-[26px_1fr_16px]',
-            href && 'hover:px-2'
+            'tray-row group grid min-h-[92px] grid-cols-[32px_1fr_auto_18px] items-center gap-3.5 max-[600px]:min-h-[96px] max-[600px]:grid-cols-[26px_1fr_16px] max-[600px]:px-3'
           ]}
           {...(href ? { href, target: '_blank', rel: 'noreferrer' } : {})}
         >

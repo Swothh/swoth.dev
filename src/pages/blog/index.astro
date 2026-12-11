@@ -17,7 +17,7 @@ const posts = getSortedPosts();
     <section class="pb-[96px] max-[600px]:pb-[72px]" aria-labelledby="writing-page-title">
       <a
         href="/#blog"
-        class="group mb-10 inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3 py-[7px] text-xs text-[var(--muted)] transition-colors duration-200 hover:bg-[var(--surface-hover)] hover:text-[var(--ink)]"
+        class="btn group mb-10"
       >
         <span
           class="inline-block transition-transform duration-200 group-hover:-translate-x-0.5"
@@ -37,7 +37,7 @@ const posts = getSortedPosts();
         Occasional essays on interface design, web architecture, and lessons from building small products.
       </p>
 
-      <div class="border-t border-[var(--line)]">
+      <div class="tray">
         {posts.map((post, index) => {
           const href = getPostHref(post);
           const external = isExternalPost(post);
@@ -46,7 +46,7 @@ const posts = getSortedPosts();
             <a
               href={href}
               {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
-              class="group grid min-h-[102px] grid-cols-[32px_1fr_auto_18px] items-center gap-3.5 border-b border-[var(--line)] transition-[padding] duration-200 hover:px-2 max-[600px]:min-h-[104px] max-[600px]:grid-cols-[26px_1fr_16px]"
+              class="tray-row group grid min-h-[92px] grid-cols-[32px_1fr_auto_18px] items-center gap-3.5 max-[600px]:min-h-[96px] max-[600px]:grid-cols-[26px_1fr_16px] max-[600px]:px-3"
             >
               <span class="text-[0.6875rem] tracking-[0.08em] text-[var(--faint)]">{String(index + 1).padStart(2, '0')}</span>
               <span class="flex flex-col gap-[3px]">

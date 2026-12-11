@@ -34,7 +34,7 @@ const { Content } = post;
       <div class="mb-10 flex items-center justify-between gap-4">
         <a
           href="/#blog"
-          class="group inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3 py-[7px] text-xs text-[var(--muted)] transition-colors duration-200 hover:bg-[var(--surface-hover)] hover:text-[var(--ink)]"
+          class="btn group"
         >
           <span
             class="inline-block transition-transform duration-200 group-hover:-translate-x-0.5"
@@ -63,7 +63,7 @@ const { Content } = post;
         {post.data.tags.length > 0 && (
           <ul role="list" class="m-0 mt-5 flex list-none flex-wrap gap-1.5 p-0" aria-label="Article tags">
             {post.data.tags.map((tag) => (
-              <li class="rounded-full bg-[var(--surface)] px-2.5 py-1 text-[0.6875rem] text-[var(--muted)]">
+              <li class="chip">
                 {tag}
               </li>
             ))}
@@ -83,7 +83,7 @@ const { Content } = post;
           {previousPost ? (
             <a
               href={getPostHref(previousPost)}
-              class="group flex flex-col gap-1 rounded-[18px] bg-[var(--surface)] px-5 py-4 transition-colors duration-200 hover:bg-[var(--surface-hover)]"
+              class="panel group flex flex-col gap-1 rounded-[18px] px-5 py-4"
             >
               <span class="text-[0.6875rem] tracking-[0.12em] text-[var(--faint)] uppercase">
                 ← Older
@@ -99,7 +99,7 @@ const { Content } = post;
           {nextPost && (
             <a
               href={getPostHref(nextPost)}
-              class="group flex flex-col items-end gap-1 rounded-[18px] bg-[var(--surface)] px-5 py-4 text-right transition-colors duration-200 hover:bg-[var(--surface-hover)] max-[600px]:items-start max-[600px]:text-left"
+              class="panel group flex flex-col items-end gap-1 rounded-[18px] px-5 py-4 text-right max-[600px]:items-start max-[600px]:text-left"
             >
               <span class="text-[0.6875rem] tracking-[0.12em] text-[var(--faint)] uppercase">
                 Newer →
