@@ -16,6 +16,15 @@ const Tag = projectHref ? 'a' : 'div';
     ]}
     {...(projectHref ? { href: projectHref, target: '_blank', rel: 'noreferrer' } : {})}
   >
+    <span class="card-pattern" aria-hidden="true"></span>
+    <script is:inline>
+      // Pick one of the line patterns on every page view.
+      (() => {
+        const patterns = ['contour', 'waves', 'flow', 'ripples', 'ribbons', 'topography'];
+        const pattern = patterns[Math.floor(Math.random() * patterns.length)];
+        document.currentScript?.previousElementSibling?.classList.add(`card-pattern--${pattern}`);
+      })();
+    </script>
     <div class="relative z-[1] flex items-center justify-between">
       <span class="text-[0.6875rem] tracking-[0.08em] text-[var(--faint)]">01</span>
       <span class="flex items-center gap-3.5">

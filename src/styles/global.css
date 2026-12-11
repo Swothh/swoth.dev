@@ -59,6 +59,7 @@
   --accent-ring: rgba(36, 80, 230, 0.14);
   --chip-bg: rgba(255, 255, 255, 0.7);
   --chip-border: rgba(29, 29, 27, 0.06);
+  --pattern-opacity: 0.09;
 }
 
 :root[data-theme='dark'] {
@@ -103,6 +104,7 @@
   --accent-ring: rgba(120, 148, 255, 0.18);
   --chip-bg: rgba(255, 255, 255, 0.05);
   --chip-border: rgba(255, 255, 255, 0.07);
+  --pattern-opacity: 0.07;
 }
 
 html {
@@ -404,6 +406,59 @@ body {
 
 .repository-stats[hidden] {
   display: none;
+}
+
+.card-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--ink);
+  opacity: var(--pattern-opacity);
+  --pattern-position: center;
+  --pattern-size: cover;
+  --pattern-fade: linear-gradient(#000, #000);
+  -webkit-mask-image: var(--pattern), var(--pattern-fade);
+  -webkit-mask-position: var(--pattern-position), 0 0;
+  -webkit-mask-size: var(--pattern-size), 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-image: var(--pattern), var(--pattern-fade);
+  mask-position: var(--pattern-position), 0 0;
+  mask-size: var(--pattern-size), 100% 100%;
+  mask-repeat: no-repeat;
+  mask-composite: intersect;
+}
+
+.card-pattern--contour {
+  --pattern: url('/patterns/contour.svg');
+  --pattern-position: right bottom;
+  --pattern-size: auto 100%;
+}
+
+.card-pattern--waves {
+  --pattern: url('/patterns/waves.svg');
+  --pattern-fade: linear-gradient(90deg, transparent 15%, #000 75%);
+}
+
+.card-pattern--flow {
+  --pattern: url('/patterns/flow.svg');
+  --pattern-fade: linear-gradient(110deg, transparent 30%, #000 85%);
+}
+
+.card-pattern--ripples {
+  --pattern: url('/patterns/ripples.svg');
+  --pattern-position: right bottom;
+}
+
+.card-pattern--ribbons {
+  --pattern: url('/patterns/ribbons.svg');
+  --pattern-fade: linear-gradient(90deg, transparent 20%, #000 70%);
+}
+
+.card-pattern--topography {
+  --pattern: url('/patterns/topography.svg');
+  --pattern-fade: linear-gradient(120deg, transparent 25%, #000 80%);
 }
 
 .daisy-marks {
