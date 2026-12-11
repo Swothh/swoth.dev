@@ -206,8 +206,7 @@ body {
   .btn--primary {
     border-color: var(--primary-border);
     background: linear-gradient(var(--primary-from), var(--primary-to));
-    /* Keep the hover glow layer present (transparent) so box-shadow animates instead of snapping. */
-    box-shadow: var(--primary-shadow), 0 6px 16px -6px transparent, inset 0 1px 0 var(--primary-highlight);
+    box-shadow: var(--primary-shadow), inset 0 1px 0 var(--primary-highlight);
     color: var(--primary-ink);
   }
 
@@ -215,13 +214,13 @@ body {
     transform: translateY(-1px);
     filter: brightness(1.08);
     color: var(--primary-ink);
-    box-shadow: var(--primary-shadow), 0 6px 16px -6px var(--primary-to), inset 0 1px 0 var(--primary-highlight);
+    box-shadow: var(--primary-shadow), inset 0 1px 0 var(--primary-highlight);
   }
 
   .btn--primary:active {
     transform: translateY(0);
     filter: brightness(0.97);
-    box-shadow: 0 0 0 transparent, 0 0 0 transparent, 0 0 0 transparent, inset 0 1px 2px rgba(0, 0, 0, 0.2);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
   }
 
   .btn--icon {
