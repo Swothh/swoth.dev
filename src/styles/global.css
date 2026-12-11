@@ -511,8 +511,7 @@ body {
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-ring);
+  background: var(--ink);
 }
 
 .year-card {
@@ -525,6 +524,11 @@ body {
   min-height: 104px;
   border-radius: 18px;
   padding: 18px 20px;
+}
+
+.year-card--plain {
+  min-height: 0;
+  padding-block: 12px;
 }
 
 .year-card__ghost {
@@ -561,6 +565,11 @@ body {
   .year-card {
     min-height: 96px;
     padding: 16px;
+  }
+
+  .year-card--plain {
+    min-height: 0;
+    padding-block: 12px;
   }
 
   .year-card__ghost {
