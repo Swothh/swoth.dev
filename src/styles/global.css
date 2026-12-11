@@ -461,50 +461,6 @@ body {
   --pattern-fade: linear-gradient(120deg, transparent 25%, #000 80%);
 }
 
-.daisy-marks {
-  position: absolute;
-  right: 42px;
-  bottom: 28px;
-  width: 132px;
-  height: 106px;
-  color: var(--accent);
-  pointer-events: none;
-}
-
-.daisy-marks span {
-  position: absolute;
-  display: block;
-  font-weight: 300;
-  line-height: 1;
-}
-
-.daisy-marks span:nth-child(1) {
-  top: 5px;
-  left: 8px;
-  color: #e46f61;
-  font-size: 2rem;
-  opacity: 0.14;
-  transform: rotate(-10deg);
-}
-
-.daisy-marks span:nth-child(2) {
-  bottom: 3px;
-  left: 4px;
-  color: #d5a328;
-  font-size: 2.8rem;
-  opacity: 0.14;
-  transform: rotate(18deg);
-}
-
-.daisy-marks span:nth-child(3) {
-  right: 0;
-  bottom: 8px;
-  color: var(--accent);
-  font-size: 5rem;
-  opacity: 0.12;
-  transform: rotate(12deg);
-}
-
 .timeline-entry {
   position: relative;
 }
@@ -699,13 +655,6 @@ body {
 @media (max-width: 600px) {
   html {
     scroll-padding-top: 5.5rem;
-  }
-
-  .daisy-marks {
-    right: 20px;
-    bottom: 64px;
-    transform: scale(0.82);
-    transform-origin: right bottom;
   }
 }
 
