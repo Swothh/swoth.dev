@@ -28,6 +28,11 @@ export type TechnologyGroup = {
     items: readonly string[];
 };
 
+export type BioHighlight = {
+    text: string;
+    icon: 'layers' | 'wrench' | 'sparkle';
+};
+
 export type Portfolio = {
     version: string;
     profile: {
@@ -36,6 +41,8 @@ export type Portfolio = {
         descriptor: string;
         headline: string;
         bio: string;
+        /** Words in `bio` shown as small chips in the hero, each with an icon. */
+        bioHighlights?: readonly BioHighlight[];
         email: string;
     };
     featuredProject: Project;
@@ -68,6 +75,11 @@ export const portfolio: Portfolio = {
         descriptor: 'developer',
         headline: "Hello, I'm Mustafa.",
         bio: 'I build thoughtful digital products, tools, and experiments for the web.',
+        bioHighlights: [
+            { text: 'digital products', icon: 'layers' },
+            { text: 'tools', icon: 'wrench' },
+            { text: 'experiments', icon: 'sparkle' },
+        ],
         email: 'me@swoth.dev',
     },
     featuredProject: {
