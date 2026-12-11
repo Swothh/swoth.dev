@@ -3,17 +3,25 @@ type Props = {
     size?: 'small' | 'large';
     muted?: boolean;
     desktopOnly?: boolean;
+    /** Drop a soft card-like shadow behind the letterforms. */
+    shadow?: boolean;
 };
 
-const { size = 'small', muted = false, desktopOnly = false } = Astro.props;
+const { size = 'small', muted = false, desktopOnly = false, shadow = false } = Astro.props;
+
+const markClasses = [
+    'mark block shrink-0',
+    size === 'large' ? 'h-10 w-[50px]' : 'h-[31px] w-[38px]',
+    { 'mark--muted': muted },
+];
 ---
 
-<span
-    class:list={[
-        'mark block shrink-0',
-        size === 'large' ? 'h-10 w-[50px]' : 'h-[31px] w-[38px]',
-        { 'mark--muted': muted },
-        desktopOnly ? 'max-[900px]:hidden' : ''
-    ]}
-    aria-hidden="true"
-/>
+{shadow ? (
+    // The mark is drawn through a CSS mask, which clips its own filters,
+    // so the shadow lives on a wrapper.
+    <span class:list={['mark-shadow block w-fit shrink-0', desktopOnly && 'max-[900px]:hidden']} aria-hidden="true">
+        <span class:list={markClasses} />
+    </span>
+) : (
+    <span class:list={[...markClasses, desktopOnly && 'max-[900px]:hidden']} aria-hidden="true" />
+)}
