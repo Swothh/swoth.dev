@@ -1,0 +1,27 @@
+---
+type Props = {
+  class?: string;
+};
+
+const { class: className } = Astro.props;
+---
+
+<button
+  class:list={[
+    'theme-toggle grid h-[34px] w-[34px] cursor-pointer place-items-center rounded-full border-0 bg-[var(--surface)] p-0 text-[var(--muted)] transition-colors duration-200 hover:bg-[var(--surface-hover)] hover:text-[var(--ink)]',
+    className,
+  ]}
+  type="button"
+  data-theme-toggle
+  aria-label="Switch to dark theme"
+>
+  <span class="relative block h-3.5 w-3.5" aria-hidden="true">
+    <svg class="theme-icon theme-icon--moon absolute inset-0 h-full w-full" viewBox="0 0 16 16" fill="none">
+      <path d="M12.9 10.15A5.55 5.55 0 0 1 5.85 3.1 5.35 5.35 0 1 0 12.9 10.15Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+    </svg>
+    <svg class="theme-icon theme-icon--sun absolute inset-0 h-full w-full" viewBox="0 0 16 16" fill="none">
+      <circle cx="8" cy="8" r="2.6" stroke="currentColor" stroke-width="1.2" />
+      <path d="M8 1.25v1.5M8 13.25v1.5M14.75 8h-1.5M2.75 8h-1.5M12.77 3.23 11.7 4.3M4.3 11.7l-1.07 1.07M12.77 12.77 11.7 11.7M4.3 4.3 3.23 3.23" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+    </svg>
+  </span>
+</button>

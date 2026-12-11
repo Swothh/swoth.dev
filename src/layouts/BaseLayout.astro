@@ -70,7 +70,7 @@ const structuredData = {
           } catch {}
           const theme = storedTheme === 'light' || storedTheme === 'dark'
             ? storedTheme
-            : 'light';
+            : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 
           doc.documentElement.dataset.theme = theme;
           doc.querySelector('meta[name="theme-color"]')?.setAttribute(

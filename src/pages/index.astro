@@ -15,8 +15,10 @@ import { portfolio } from '../data/portfolio';
   <Sidebar />
   <main class="mx-auto w-[min(720px,calc(100%-300px))] pt-[108px] max-[900px]:w-[min(720px,calc(100%-56px))] max-[900px]:pt-[116px] max-[600px]:w-[calc(100%-40px)] max-[600px]:pt-[100px]">
     <Hero />
-    <FeaturedProject />
-    <ProjectList />
+    <div id="projects" class="section-anchor">
+      <FeaturedProject />
+      <ProjectList />
+    </div>
     <BlogList />
     <Background />
     <Stack />

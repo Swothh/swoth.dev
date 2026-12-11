@@ -48,7 +48,7 @@ const posts = getSortedPosts();
               {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
               class="group grid min-h-[102px] grid-cols-[32px_1fr_auto_18px] items-center gap-3.5 border-b border-[var(--line)] transition-[padding] duration-200 hover:px-2 max-[600px]:min-h-[104px] max-[600px]:grid-cols-[26px_1fr_16px]"
             >
-              <span class="text-[0.6875rem] tracking-[0.08em] text-[var(--faint)]">0{index + 1}</span>
+              <span class="text-[0.6875rem] tracking-[0.08em] text-[var(--faint)]">{String(index + 1).padStart(2, '0')}</span>
               <span class="flex flex-col gap-[3px]">
                 <span class="flex items-center gap-3">
                   <strong class="text-base font-[650] tracking-[-0.025em]">{post.data.title}</strong>
