@@ -423,6 +423,66 @@ body {
   display: none;
 }
 
+.project-art {
+  position: absolute;
+  pointer-events: none;
+  background-color: var(--ink);
+  -webkit-mask: var(--art) center bottom / contain no-repeat;
+  mask: var(--art) center bottom / contain no-repeat;
+  transition: opacity 260ms ease, transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Featured: a scene along the bottom of the card; the text sits above it. */
+.project-art--featured {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  aspect-ratio: 5 / 1;
+  -webkit-mask-size: 100% auto;
+  mask-size: 100% auto;
+  opacity: 0.13;
+}
+
+a.raised-card:hover .project-art--featured {
+  opacity: 0.2;
+  transform: translateY(-2px);
+}
+
+.raised-card--with-art {
+  /* Percentage padding follows the card's width, matching the 5:1 scene height. */
+  padding-bottom: calc(20% + 28px);
+}
+
+/* Selected work: a faint silhouette tucked into the row's bottom-right corner. */
+.project-art--row {
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  width: 300px;
+  height: 60px;
+  opacity: 0.07;
+  -webkit-mask:
+    var(--art) right bottom / contain no-repeat,
+    linear-gradient(to right, transparent, #000 55%);
+  -webkit-mask-composite: source-in;
+  mask:
+    var(--art) right bottom / contain no-repeat,
+    linear-gradient(to right, transparent, #000 55%);
+  mask-composite: intersect;
+}
+
+a.tray-row:hover .project-art--row {
+  opacity: 0.12;
+}
+
+@media (max-width: 600px) {
+  .project-art--row {
+    width: 220px;
+    height: 44px;
+  }
+}
+
 .daisy-marks {
   position: absolute;
   right: 42px;

@@ -13,6 +13,7 @@ const Tag = projectHref ? 'a' : 'div';
   <Tag
     class:list={[
       'raised-card group flex min-h-[330px] flex-col px-7 pt-[26px] pb-7 max-[600px]:min-h-[315px] max-[600px]:p-[22px]',
+      project.art && 'raised-card--with-art',
     ]}
     {...(projectHref ? { href: projectHref, target: '_blank', rel: 'noreferrer' } : {})}
   >
@@ -56,11 +57,15 @@ const Tag = projectHref ? 'a' : 'div';
         {project.stack.map((item) => <li class="chip">{item}</li>)}
       </ul>
     </div>
-    <span class="daisy-marks" aria-hidden="true">
-      <span>✦</span>
-      <span>✶</span>
-      <span>✳</span>
-    </span>
+    {project.art ? (
+      <span class="project-art project-art--featured" style={`--art: url('${project.art}')`} aria-hidden="true"></span>
+    ) : (
+      <span class="daisy-marks" aria-hidden="true">
+        <span>✦</span>
+        <span>✶</span>
+        <span>✳</span>
+      </span>
+    )}
   </Tag>
 </section>
 

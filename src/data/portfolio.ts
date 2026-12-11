@@ -16,6 +16,13 @@ type ProjectDetails = {
 export type Project = ProjectDetails & {
     href?: string;
     repository?: string;
+    /**
+     * Path to a plain, single-color SVG under /public (e.g. '/art/riddleo.svg').
+     * Only its shape is used; it is recolored to the theme's foreground.
+     * Featured: shown bottom-center of the card. Selected work: a faint
+     * silhouette in the row's bottom-right corner.
+     */
+    art?: string;
 };
 
 export type TimelineEntry = {
@@ -75,6 +82,7 @@ export const portfolio: Portfolio = {
         description: "a daily riddle that's smarter than you think 🧩",
         stack: ['TypeScript', 'Next.js', 'Tailwind', 'shadcn/ui'],
         href: 'https://www.riddleo.com',
+        art: '/art/riddleo.svg',
         font: "'Gochi Hand', cursive",
         spacing: '0em',
         weight: 400,
