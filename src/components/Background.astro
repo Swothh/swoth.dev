@@ -6,13 +6,12 @@ import { portfolio } from '../data/portfolio';
 <section id="background" class="section-anchor pt-[116px] max-[600px]:pt-[88px]" aria-labelledby="background-label">
   <SectionLabel><span id="background-label">Background</span></SectionLabel>
   <ol class="timeline m-0 flex list-none flex-col gap-3 p-0">
-    {portfolio.background.map((entry, index) => (
+    {portfolio.background.map((entry) => (
       <li class="timeline-entry grid grid-cols-[22px_1fr] items-center gap-4 max-[600px]:gap-3">
         <span class="timeline-node" aria-hidden="true"></span>
-        <div class:list={['year-card', index === 0 ? 'panel' : 'year-card--plain']}>
-          {index === 0 && <span class="year-card__ghost" aria-hidden="true">{entry.year}</span>}
-          <time class="year-card__year">{entry.year}</time>
-          <p class="year-card__text">{entry.description}</p>
+        <div class="timeline-content">
+          <time class="timeline-content__year">{entry.year}</time>
+          <p class="timeline-content__text">{entry.description}</p>
         </div>
       </li>
     ))}
