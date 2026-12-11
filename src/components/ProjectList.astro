@@ -14,13 +14,10 @@ import { getProjectHref } from '../lib/projects';
       return (
         <Tag
           class:list={[
-            'tray-row isolate overflow-hidden group grid min-h-[92px] grid-cols-[32px_1fr_auto_18px] items-center gap-3.5 max-[600px]:min-h-[96px] max-[600px]:grid-cols-[26px_1fr_16px] max-[600px]:px-3'
+            'tray-row group grid min-h-[92px] grid-cols-[32px_1fr_auto_18px] items-center gap-3.5 max-[600px]:min-h-[96px] max-[600px]:grid-cols-[26px_1fr_16px] max-[600px]:px-3'
           ]}
           {...(href ? { href, target: '_blank', rel: 'noreferrer' } : {})}
         >
-          {project.art && (
-            <span class="project-art project-art--row" style={`--art: url('${project.art}')`} aria-hidden="true"></span>
-          )}
           <span class="text-[0.6875rem] tracking-[0.08em] text-[var(--faint)]">{String(index + 2).padStart(2, '0')}</span>
           <span class="flex flex-col gap-[3px]">
             <span class="flex items-center gap-3">
